@@ -1,0 +1,610 @@
+
+
+
+
+
+// 2030: The Sixth | Code 1 v32
+// Scenario data and presentation. Government events and succession belong in Code 2.
+(function () {
+    var e = campaignTrail_temp;
+    var ASSET_LAYER0 = "https://raw.githubusercontent.com/NebulaEwt/2030-The-Sixth/main/national_assembly_day";
+    var ASSET_LAYER1 = "https://raw.githubusercontent.com/NebulaEwt/2030-The-Sixth/main/Cheongwadae";
+    var ASSET_LAYER2 = "https://raw.githubusercontent.com/NebulaEwt/2030-The-Sixth/main/Jaemyung_poster";
+    var ASSET_LAYER3 = "https://raw.githubusercontent.com/NebulaEwt/2030-The-Sixth/main/Chang_poster";
+    var ASSET_LAYER4 = "https://raw.githubusercontent.com/NebulaEwt/2030-The-Sixth/main/junseok";
+    var ASSET_BACKGROUND = "https://raw.githubusercontent.com/NebulaEwt/2030-The-Sixth/main/national_assembly_night";
+    var ASSET_CANDIDATE = "https://raw.githubusercontent.com/NebulaEwt/2030-The-Sixth/main/Jaemyung_candidate_choosing";
+    var ASSET_INTRO = "https://raw.githubusercontent.com/NebulaEwt/2030-The-Sixth/main/myung_quiimsik.jpg";
+    var ASSET_ELECTION = "https://raw.githubusercontent.com/NebulaEwt/2030-The-Sixth/main/national_assembly_day";
+    var config = {
+        title: '2030: The Sixth', author: 'Your Name', electionId: 22,
+        playerId: 2201, staffId: 2301, questions: 25,
+        portrait: 'https://upload.wikimedia.org/wikipedia/commons/d/df/Lee_Jae-myung_%282025%29_%28cropped%29.jpg',
+        advisor: '', cover: ASSET_INTRO, banner: '',
+        // Supply audio files you have permission to use. Direct HTTPS audio URLs.
+        tracks: [
+            {title: 'Opening Theme (Test)', artist: '2030: The Sixth', url: 'https://audio.jukehost.co.uk/019fae5c-91af-7362-b7ef-69ba372520e2', artwork: ''}
+        ]
+    };
+    // Animated archive, 110 ms per frame; hosted on GitHub.
+    var suppliedPhoto = ASSET_ELECTION;
+    var nativeSlot = 'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221%22%20height=%221%22%3E%3C/svg%3E';
+    var staffArtwork = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280"><rect width="240" height="280" fill="#72639b"/><rect x="18" y="18" width="204" height="244" fill="none" stroke="#b4adc5"/><text x="120" y="115" text-anchor="middle" fill="#473967" font-family="Arial" font-size="48">21</text><path d="M50 140H190" stroke="#b4adc5"/><text x="120" y="170" text-anchor="middle" fill="#24232a" font-family="Arial" font-size="13">PRESIDENTIAL</text><text x="120" y="190" text-anchor="middle" fill="#24232a" font-family="Arial" font-size="13">OFFICE</text></svg>');
+    // Image credits: election still — Republic of Korea Presidential Office, 45th Cabinet meeting.
+    // Portrait — Emily J. Higgins / The White House, August 25, 2025 (Wikimedia Commons).
+    var summary = '<p>June 2025. Lee Jae Myung takes office. The next presidential election is scheduled for 2030 in this scenario.</p><p>Follow the administration through its term, from its first cabinet to the contest over its succession. The nominees are not predetermined.</p><p><small>A fictional political scenario. Events after the opening date are not presented as predictions.</small></p>';
+    function record(model, pk, fields) {
+        return {model: 'campaign_trail.' + model, pk: pk, fields: fields};
+    }
+    e.election_json = [record('election', config.electionId, {
+        year: 2030, summary: '<div id="sixth-election-layout"><figure class="sixth-election-photo"><img alt="Archival photograph supplied by the mod author" src="' + suppliedPhoto + '"></figure><div class="sixth-election-copy">' + summary + '</div></div>', image_url: nativeSlot,
+        winning_electoral_vote_number: 270, // Placeholder; replace the results logic in Code 2.
+        advisor_url: config.advisor, recommended_reading: '',
+        has_visits: 0, no_electoral_majority_image: ''
+    })];
+    function person(id, name, active, score, description, image) {
+        return record('candidate', id, {
+            first_name: name, last_name: '', election: config.electionId,
+            party: '', state: '', priority: score ? 1 : 2,
+            description: score ? description : '', color_hex: '#374d67',
+            secondary_color_hex: '#9baab7', is_active: active, image_url: image,
+            electoral_victory_message: '<p>The term has ended.</p>',
+            electoral_loss_message: '<p>The term has ended.</p>',
+            no_electoral_majority_message: '<p>The term has ended.</p>',
+            description_as_running_mate: score ? '' : description,
+            candidate_score: score
+        });
+    }
+    var candidateGif = ASSET_CANDIDATE;
+    // Compatibility record for the running-mate screen; not a presidential candidate.
+    e.candidate_json = [
+        person(config.playerId, 'Lee Jae Myung', 1, 1, summary, candidateGif),
+        person(config.staffId, 'Presidential Office', 0, 0, '<p>Begin the administration.</p>', config.advisor || staffArtwork)
+    ];
+    e.candidate_json[0].fields.party = 'Democratic Party';
+    e.candidate_json[0].fields.state = 'Gyeonggi';
+    e.candidate_json[1].fields.party = 'Administration';
+    e.candidate_json[1].fields.state = 'Seoul';
+    e.running_mate_json = [record('running_mate', 2401, {candidate: config.playerId, running_mate: config.staffId})];
+    e.opponents_default_json = [{election: config.electionId, candidates: [config.playerId]}];
+    e.opponents_weighted_json = [{election: config.electionId, candidates: [config.playerId]}];
+    e.difficulty_level_json = [record('difficulty_level', 1, {name: 'Canon', multiplier: 1})];
+    e.global_parameter_json = [record('global_parameter', 1, {
+        vote_variable: 1.125, max_swing: 0.12, start_point: 0.94,
+        candidate_issue_weight: 10, running_mate_issue_weight: 0,
+        issue_stance_1_max: -0.71, issue_stance_2_max: -0.3,
+        issue_stance_3_max: -0.125, issue_stance_4_max: 0.125,
+        issue_stance_5_max: 0.3, issue_stance_6_max: 0.71,
+        global_variance: 0.01, state_variance: 0.005, question_count: config.questions,
+        default_map_color_hex: '#d8d5ce', no_state_map_color_hex: '#a6a39b'
+    })];
+    e.candidate_dropout_json = [];
+    e.temp_election_list = [{id: config.electionId, year: 2030, is_premium: 0, display_year: '2030: The Sixth'}];
+    e.credits = config.author;
+    // Narrative state for Code 2, separate from vote calculations.
+    e.term2030 = {year: 2025, phase: 'government', governingNominee: null, oppositionNominee: null, decisions: []};
+    window.RecReading = false;
+    window.quotes = ['2025—2030'];
+    window.customquote = window.quotes[0];
+    window.corrr = '<h2>2030: The Sixth</h2>';
+
+    // Keep the original engine controls intact. Only decorate existing nodes.
+    if (typeof window.term2030Cleanup === 'function') window.term2030Cleanup();
+    var game = document.getElementById('game_window');
+    var intro = document.getElementById('inner_window_1');
+    var start = intro && intro.querySelector('#game_start');
+    if (!game || !intro || !start) return;
+    var banner = document.getElementById('header');
+    var heading = intro.querySelector('h3');
+    var list = intro.querySelector('ul');
+    var title = game.querySelector('.game_header h2');
+    var previousTheme = null;
+    var previous = {heading: heading && heading.style.display, list: list && list.style.display,
+        button: start.innerHTML, title: title && title.textContent, documentTitle: document.title,
+        bannerDisplay: banner && banner.style.display};
+    var style = document.createElement('style');
+    style.id = 'fifth-year-css';
+    style.textContent = `
+      body.fifth-year {background:#55447e!important;color:#24232a;font-family:Arial,sans-serif;}
+      body.fifth-year .container {background:#55447e!important;}
+      body.fifth-year #game_window {background:#8173a8!important;border:1px solid #b4adc5!important;box-shadow:none!important;}
+      body.fifth-year #game_window .game_header {background:#55447e!important;border-bottom:1px solid #b4adc5;color:#473967!important;}
+      body.fifth-year #game_window .game_header h2 {font:900 clamp(30px,5.2vw,54px)/1.12 Arial,sans-serif!important;color:#473967!important;letter-spacing:-.035em;margin:0!important;padding:6px 8px!important;text-align:center;}
+      body.fifth-year #inner_window_1 {background:#f6f5f8!important;border:1px solid #c2bacd!important;color:#24232a!important;box-sizing:border-box;padding:22px 24px 28px!important;text-align:center;}
+      #fy-banner {position:relative;overflow:hidden;width:100%;height:auto;aspect-ratio:900/299;background:#222c35;color:#f4eee4;text-align:left;}
+      #fy-banner img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%;filter:grayscale(100%) brightness(.49);}
+      #fy-banner .fy-cover-type {position:absolute;left:5%;bottom:12%;right:4%;font:900 clamp(30px,7vw,72px)/.95 Arial,sans-serif;letter-spacing:-.055em;text-shadow:0 2px 8px #16191d;}
+      #fy-banner .fy-cover-type small {display:block;font:700 clamp(10px,1.4vw,14px) Arial,sans-serif;letter-spacing:.18em;margin-bottom:12px;color:#473967;}
+      #fy-prologue {max-width:780px;margin:0 auto 20px;color:#24232a;font:15px/1.6 Arial,sans-serif;}
+      #fy-prologue h3 {font:700 20px Arial,sans-serif;color:#473967!important;margin:0 0 18px;}
+      #fy-prologue figure {margin:0 auto 20px;max-width:650px;}
+      #fy-prologue figure img {display:block;width:100%;height:clamp(120px,19vw,185px);object-fit:cover;object-position:center 42%;border:1px solid #969b9e;filter:saturate(.55) brightness(.85);box-sizing:border-box;}
+      #fy-prologue figcaption {font:11px Arial,sans-serif;text-align:right;margin-top:5px;color:#625970;}
+      #fy-prologue a {color:#b9b9b9;}
+      #fy-prologue p {margin:17px auto;max-width:720px;}
+      #fy-prologue .fy-disclaimer {font-size:11px;color:#666666;margin:21px auto 0;}
+      body.fifth-year #inner_window_1 #game_start {background:#f6f5f7!important;color:#24232a!important;border:1px solid #8e899b!important;border-radius:0!important;padding:5px 17px!important;font:bold 14px Arial,sans-serif;box-shadow:none!important;cursor:pointer;}
+      body.fifth-year #inner_window_1 #game_start:hover {background:#fff!important;}
+      body.fifth-year .footer {color:#ddd;}
+
+      /* Keep native summary image proportions; override fixed engine dimensions. */
+      body.fifth-year #game_window #election_summary img,
+      body.fifth-year #game_window #candidate_summary img,
+      body.fifth-year #game_window #running_mate_summary img {
+          height:auto!important;max-width:100%!important;object-fit:contain!important;
+          box-sizing:border-box!important;aspect-ratio:auto!important;
+      }
+      body.fifth-year #game_window #election_summary img {width: min(36vw, 340px)!important;}
+      body.fifth-year #game_window #candidate_summary img,
+      body.fifth-year #game_window #running_mate_summary img {width:min(23vw, 220px)!important;}
+      @media(max-width:600px){body.fifth-year #game_window #election_summary img{width:42%!important;}body.fifth-year #game_window #candidate_summary img{width:34%!important;}}
+
+      /* Self-contained election panel: natural height, no overflowing floats. */
+      body.fifth-year #game_window #sixth-election-layout {
+          display:grid!important;grid-template-columns:minmax(0,min(29%,230px)) minmax(0,1fr);
+          align-items:center;gap:20px;width:100%!important;max-width:none!important;
+          height:auto!important;min-height:0!important;box-sizing:border-box!important;
+          padding:14px!important;float:none!important;text-align:left;
+          border:1px solid #b4adc5!important;background:#f6f5f8!important;
+      }
+      #sixth-election-layout .sixth-election-photo {
+          position:relative;display:block;margin:0!important;width:100%!important;
+          min-width:0;overflow:hidden;line-height:0;box-sizing:border-box;
+          border:1px solid #b4adc5;box-shadow:0 0 8px #a7b9c333;
+      }
+      body.fifth-year #game_window #sixth-election-layout .sixth-election-photo img {
+          display:block!important;position:static!important;float:none!important;
+          width:100%!important;height:auto!important;max-height:none!important;
+          min-height:0!important;min-width:0!important;max-width:100%!important;
+          aspect-ratio:auto!important;object-fit:contain!important;margin:0!important;background:#55447e!important;
+          padding:0!important;border:0!important;filter:none!important;
+      }
+
+      #sixth-election-layout .sixth-election-copy {min-width:0;width:auto!important;height:auto!important;float:none!important;overflow-wrap:break-word;}
+      body.fifth-year #game_window .sixth-native-slot {display:none!important;}
+      body.fifth-year #game_window .sixth-copy-host {display:block!important;float:none!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;overflow:visible!important;}
+      body.fifth-year #game_window .sixth-election-shell {height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;box-sizing:border-box!important;display:flow-root!important;border:0!important;padding:0!important;}
+      @media(max-width:600px){body.fifth-year #game_window #sixth-election-layout{grid-template-columns:minmax(0,1fr);gap:12px;} #sixth-election-layout .sixth-election-photo{width:min(100%,230px)!important;justify-self:center;}}
+
+      /* Only the election card owns a visible frame. */
+      body.fifth-year #game_window #election_summary:has(#sixth-election-layout),
+      body.fifth-year #game_window .sixth-copy-host:has(#sixth-election-layout),
+      body.fifth-year #game_window .fy-summary-shell:has(#sixth-election-layout) {
+          border:0!important; outline:0!important; box-shadow:none!important;
+          height:auto!important; min-height:0!important; max-height:none!important;
+          overflow:visible!important;
+      }
+
+      /* Candidate portrait: keep the GIF's intrinsic aspect ratio. */
+      body.fifth-year #game_window .sixth-candidate-card {
+          height:auto!important;min-height:0!important;max-height:none!important;
+          box-sizing:border-box!important;overflow:visible!important;
+          background:#f6f5f8!important;border:1px solid #b4adc5!important;
+          outline:none!important;box-shadow:none!important;
+      }
+      body.fifth-year #game_window .sixth-candidate-flow {display:flow-root!important;}
+      body.fifth-year #game_window .sixth-candidate-image-host {
+          width:min(30%,270px)!important;height:auto!important;min-height:0!important;
+          max-height:none!important;max-width:100%!important;vertical-align:top!important;
+          box-sizing:border-box!important;overflow:visible!important;
+          padding:0!important;border:0!important;outline:0!important;box-shadow:none!important;
+      }
+      body.fifth-year #game_window .sixth-candidate-image-host:not(td):not(th) {
+          float:left!important;margin:0 20px 12px 0!important;
+      }
+      body.fifth-year #game_window .sixth-candidate-copy {
+          height:auto!important;min-height:0!important;max-height:none!important;
+          overflow:visible!important;box-sizing:border-box!important;min-width:0!important;
+      }
+      body.fifth-year #game_window img.sixth-candidate-portrait,
+      body.fifth-year #game_window #candidate_summary img.sixth-candidate-portrait {
+          display:block!important;width:min(30%,270px)!important;height:auto!important;
+          min-width:0!important;min-height:0!important;max-width:100%!important;
+          max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;
+          box-sizing:border-box!important;float:left!important;margin:0 20px 12px 0!important;
+          padding:0!important;border:1px solid #b4adc5!important;outline:0!important;
+          box-shadow:0 0 6px #a7b9c322!important;filter:none!important;
+      }
+      body.fifth-year #game_window .sixth-candidate-image-host img.sixth-candidate-portrait,
+      body.fifth-year #game_window #candidate_summary .sixth-candidate-image-host img.sixth-candidate-portrait {
+          width:100%!important;float:none!important;margin:0!important;
+      }
+      body.fifth-year #game_window .sixth-candidate-image-host td {height:auto!important;}
+      @media(max-width:600px){
+          body.fifth-year #game_window .sixth-candidate-image-host:not(td):not(th),
+          body.fifth-year #game_window img.sixth-candidate-portrait {
+              width:min(42%,270px)!important;
+          }
+          body.fifth-year #game_window .sixth-candidate-image-host img.sixth-candidate-portrait,
+      body.fifth-year #game_window #candidate_summary .sixth-candidate-image-host img.sixth-candidate-portrait {width:100%!important;}
+      }
+
+      /* Shared presentation: survives replacement of below_header contents. */
+      body.fifth-year #game_window, body.fifth-year #below_header {
+          color:#24232a!important;font:15px/1.5 Arial,sans-serif;
+      }
+      body.fifth-year #game_window [class*="inner_window"] {
+          background:#f6f5f8!important;color:#24232a!important;
+          border:1px solid #c2bacd!important;box-shadow:none!important;
+          border-radius:0!important;
+      }
+      body.fifth-year #game_window h2,
+      body.fifth-year #game_window h3,
+      body.fifth-year #game_window h4 {color:#473967!important;font-family:Arial,sans-serif;}
+      body.fifth-year #game_window p,
+      body.fifth-year #game_window li,
+      body.fifth-year #game_window label {font-family:Arial,sans-serif;color:inherit;line-height:1.6;}
+      body.fifth-year #game_window button,
+      body.fifth-year #game_window input[type="button"],
+      body.fifth-year #game_window input[type="submit"],
+      body.fifth-year #game_window select {
+          background:#f6f5f7!important;color:#24232a!important;
+          border:1px solid #8e899b!important;border-radius:0!important;
+          font:14px Arial,sans-serif;box-shadow:none!important;
+      }
+      body.fifth-year #game_window button:hover {background:#fff!important;}
+      body.fifth-year #game_window a {color:#473967;}
+      body.fifth-year #game_window #election_summary,
+      body.fifth-year #game_window #candidate_summary,
+      body.fifth-year #game_window #running_mate_summary {
+          background:#f6f5f8!important;color:#24232a!important;
+          border-color:#b4adc5!important;font:15px/1.6 Arial,sans-serif;
+      }
+      body.fifth-year #game_window #bottomBar {background:#f6f5f8!important;color:#24232a!important;border-color:#b4adc5!important;}
+      body.fifth-year .footer button {border-radius:0;}
+      body.fifth-year #game_window .fy-summary-shell,
+      body.fifth-year #game_window .fy-summary-shell > div,
+      body.fifth-year #game_window .fy-summary-shell > table,
+      body.fifth-year #game_window .fy-summary-shell > table td {
+          background-color:#f6f5f8!important;color:#24232a!important;
+      }
+      body.fifth-year #game_window .fy-summary-shell {border-color:#b4adc5!important;}
+      #fy-sound {display:grid;grid-template-columns:76px minmax(110px,1fr) auto minmax(90px,1.4fr) auto;gap:14px;align-items:center;padding:9px 12px;margin:7px 0 12px;box-sizing:border-box;border:1px solid #b4adc5;border-top:3px solid #473967;background:#3c3451;color:#24232a;font:13px Arial,sans-serif;}
+      #fy-sound .fy-art {width:76px;height:76px;background:#8173a8;object-fit:cover;display:block;}
+      #fy-sound .fy-track-title {font-weight:bold;color:#473967;font-size:15px;overflow-wrap:anywhere;}
+      #fy-sound .fy-artist {color:#dcd0ff;margin-top:5px;}
+      #fy-sound .fy-status {font-size:10px;color:#dcd0ff;margin-top:7px;}
+      #fy-sound .fy-controls {display:flex;gap:5px;align-items:center;}
+      #fy-sound button {border:0;background:transparent;color:#24232a;cursor:pointer;padding:6px;font:18px Arial,sans-serif;}
+      #fy-sound button:hover {color:#473967;}
+      #fy-sound button:disabled {opacity:.35;cursor:default;}
+      #fy-sound button[data-action=play] {font-size:27px;color:#473967;min-width:36px;}
+      #fy-sound input[type=range] {width:100%;accent-color:#473967;cursor:pointer;margin:0;}
+      #fy-sound .fy-time {display:flex;justify-content:space-between;color:#dcd0ff;font:11px monospace;margin-top:5px;}
+      #fy-sound .fy-volume {display:flex;align-items:center;gap:6px;width:100px;}
+      #fy-sound .fy-volume button {font-size:12px;}
+      @media(max-width:650px){#fy-sound{grid-template-columns:54px 1fr auto;gap:8px;}#fy-sound .fy-art{width:54px;height:54px;}#fy-sound .fy-progress{grid-column:1/3;}#fy-sound .fy-volume{width:85px;}}
+
+      body.fifth-year {background:linear-gradient(#65578e55,#32274d80),url("${ASSET_BACKGROUND}") center/cover fixed no-repeat!important;}
+      body.fifth-year .container {background:#dfdce6!important;width:min(1200px, 92vw)!important;max-width:1200px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box;}
+      body.fifth-year #game_window .game_header h2 {font:italic 700 clamp(29px,4vw,43px)/1.15 Georgia,serif!important;color:#fff!important;letter-spacing:-1px!important;padding:10px!important;}
+      body.fifth-year #game_window .game_header {background:#55447e!important;color:#fff!important;}
+      #fy-banner {aspect-ratio:3.24/1!important;background:#8173a8;}
+      #fy-banner img {filter:none!important;object-fit:contain!important;object-position:center!important;}
+      #fy-prologue figure img {filter:saturate(.85)!important;}
+      body.fifth-year #game_window {background:#8173a8!important;}
+      #fy-sound {background:#3c3451!important;color:#e9e5f4!important;border:2px groove #b7aecb!important;}
+      #fy-sound .fy-track-title,#fy-sound button,#fy-sound button[data-action=play] {color:#e9e5f4!important;}
+      #fy-sound .fy-artist,#fy-sound .fy-status,#fy-sound .fy-time {color:#dcd0ff!important;}
+      body.fifth-year #game_window #game_start {outline:none!important;box-shadow:none!important;}
+
+#fy-banner{height:clamp(140px,25vw,244px);display:flex;overflow:hidden;background:#433969;border:1px solid #b4adc5;position:relative}
+#fy-banner .wide{width:72%;object-fit:cover;object-position:45% center;filter:saturate(.85) contrast(1.05)}
+#fy-banner .portrait{width:28%;object-fit:cover;object-position:center 32%;border-left:3px solid #b1a8cf;filter:saturate(.7)}
+#fy-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#241c5366,transparent 65%);pointer-events:none}
+#fy-banner span{position:absolute;bottom:12px;left:15px;color:white;font-size:11px;font-weight:bold;letter-spacing:2px;z-index:1;text-shadow:0 1px 4px #000}
+#fy-banner{display:block;height:clamp(142px,28vw,270px);background:#62547f}
+#fy-banner .exposure{position:absolute;top:0;bottom:0;width:37.5%;overflow:hidden;mask-image:linear-gradient(to right,transparent 0%,#000 13%,#000 87%,transparent 100%);-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 13%,#000 87%,transparent 100%)}
+#fy-banner .exposure:nth-child(1){left:-2.1%}
+#fy-banner .exposure:nth-child(2){left:31.25%}
+#fy-banner .exposure:nth-child(3){right:-2.1%}
+#fy-banner .exposure img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 48%;filter:grayscale(1) contrast(.89) brightness(1.08);opacity:.88;mix-blend-mode:luminosity}
+#fy-banner:after{background:linear-gradient(0deg,#35284d9c,transparent 24%),linear-gradient(90deg,#6553892b,#6553892b);}
+#fy-banner span{font-size:10px;letter-spacing:1.7px;bottom:8px}
+#fy-banner{height:clamp(142px,26vw,256px);background:linear-gradient(105deg,#b9afce,#8c7da9 47%,#50406f);isolation:isolate}
+#fy-banner .exposure{width:40%;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);opacity:.33;mix-blend-mode:multiply}
+#fy-banner .exposure:nth-child(1){left:-3.33%}
+#fy-banner .exposure:nth-child(2){left:30%}
+#fy-banner .exposure:nth-child(3){left:63.33%;right:auto}
+#fy-banner .exposure img{filter:grayscale(1) contrast(.85) brightness(1.13);opacity:1;mix-blend-mode:normal;object-position:center 45%}
+#fy-banner:after{background:linear-gradient(0deg,#4e416c55,transparent 75%);z-index:1}
+#fy-banner #fy-banner-title{position:absolute;z-index:2;inset:0;display:flex;align-items:center;justify-content:center;font:italic 700 clamp(26px,5vw,52px) Georgia,serif;letter-spacing:-1.5px;color:#fff;text-shadow:0 1px 5px #382a5555;text-align:center;padding:12px;pointer-events:none}
+#fy-banner span{z-index:3;opacity:.85;text-shadow:none}
+#fy-banner{height:auto;aspect-ratio:3.24/1;min-height:130px;max-height:none;background:linear-gradient(90deg,#beb5d2,#504074);}
+#fy-banner:before{content:"";position:absolute;inset:0;background:url("https://upload.wikimedia.org/wikipedia/commons/4/45/Yeouido2025.jpg") center 68%/cover no-repeat;filter:grayscale(1);opacity:.27;mix-blend-mode:multiply;mask-image:linear-gradient(0deg,#000 0%,#000 20%,transparent 85%);}
+#fy-banner .exposure{top:0;bottom:0;width:22%;border-radius:0;opacity:.48;mix-blend-mode:luminosity;mask-image:linear-gradient(90deg,transparent 0%,#000 15%,#000 85%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 15%,#000 85%,transparent 100%);}
+#fy-banner .exposure:nth-child(1){left:40%;right:auto}
+#fy-banner .exposure:nth-child(2){left:59%;right:auto}
+#fy-banner .exposure:nth-child(3){left:78%;right:auto}
+#fy-banner .exposure img{border-radius:0;object-fit:cover;object-position:center 40%;filter:grayscale(1) contrast(.8);opacity:1;}
+#fy-banner .exposure:nth-child(3) img{object-position:center 48%;}
+#fy-banner:after{background:linear-gradient(90deg,#b9afd04d,transparent 52%);}
+#fy-banner #fy-banner-title{inset:0 auto 0 4.8%;width:69%;padding:0;justify-content:flex-start;text-align:left;font-size:clamp(23px,5.3vw,66px);white-space:nowrap;letter-spacing:-1.5px;text-shadow:0 1px 3px #3b30513b;}
+#fy-banner span{left:5%;bottom:9%;font-size:clamp(7px,1vw,10px);}
+#fy-banner:before{background-position:center 40%;opacity:.52;filter:grayscale(1) contrast(1.18);mask-image:linear-gradient(0deg,#000 0%,#000 49%,transparent 100%);-webkit-mask-image:linear-gradient(0deg,#000 0%,#000 49%,transparent 100%);}
+#fy-banner .exposure{width:22%;opacity:.55;mix-blend-mode:normal;isolation:isolate;}
+#fy-banner .exposure img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(.88) brightness(1.07);}
+#fy-banner .exposure:after{content:"";position:absolute;inset:0;background:var(--party-tint);mix-blend-mode:color;opacity:.23;pointer-events:none;}
+#fy-banner .exposure:nth-child(1){--party-tint:#004ea2;}
+#fy-banner .exposure:nth-child(2){--party-tint:#e61e2b;}
+#fy-banner .exposure:nth-child(3){--party-tint:#ff7920;}
+#fy-banner .exposure:nth-child(1) img{object-position:center 35%;}
+#fy-banner .exposure:nth-child(2) img{object-position:center 34%;}
+#fy-banner .exposure:nth-child(3) img{object-position:center 39%;}
+#fy-banner:after{background:linear-gradient(90deg,#a99cc444,transparent 48%);}
+#fy-banner:before{display:none!important}
+#fy-banner{isolation:isolate;background:linear-gradient(90deg,#beb5d2,#504074);}
+.rim-group{position:absolute;inset:0 0 0 40%;display:flex;align-items:flex-end;justify-content:flex-end;isolation:isolate;z-index:1;}
+#fy-banner:after{background:linear-gradient(90deg,#b9afd026,transparent 52%);z-index:2}
+#fy-banner #fy-banner-title{z-index:3}
+#fy-banner span{z-index:4}
+.rim-group{inset:0 0 0 40%;display:block;overflow:hidden;isolation:isolate}
+.soft-person{position:absolute;top:0;bottom:0;width:37%;opacity:.66;isolation:isolate;overflow:visible;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--rim) 55%,transparent));mask-image:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent)}
+.soft-person img{position:absolute;max-width:none;display:block;height:auto;filter:saturate(.72) contrast(.92);mask-image:radial-gradient(ellipse 48% 58% at 50% 44%,#000 58%,#000a 81%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 48% 58% at 50% 44%,#000 58%,#000a 81%,transparent 100%)}
+.soft-person:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 45% 59% at 50% 45%,transparent 69%,color-mix(in srgb,var(--rim) 28%,transparent) 88%,transparent 100%);pointer-events:none;mix-blend-mode:screen}
+.person1{left:0}
+.person2{left:32%}
+.person3{left:64%}
+.person1 img{width:112%;left:-6%;top:-3%}
+.person2 img{width:100%;left:0;top:-2%}
+.person3 img{width:230%;left:-62%;top:1%}
+#fy-banner #fy-banner-title{pointer-events:none}
+#fy-banner .architecture{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;isolation:isolate}
+.architecture img{position:absolute;display:block;object-fit:cover;filter:grayscale(1) contrast(1.04);opacity:.47;mix-blend-mode:multiply;mask-image:linear-gradient(0deg,#000 0%,#000 45%,transparent 100%);-webkit-mask-image:linear-gradient(0deg,#000 0%,#000 45%,transparent 100%)}
+.architecture .assembly{left:0;bottom:-5%;width:67%;height:91%;object-position:center 45%;mask-image:linear-gradient(90deg,#000 0%,#000 60%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 60%,transparent 100%)}
+.architecture .bluehouse{right:0;bottom:0;width:48%;height:72%;object-position:center 45%;opacity:.30;mask-image:linear-gradient(90deg,transparent,#000 42%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%)}
+#fy-banner:after{background:linear-gradient(90deg,#b9afd022,transparent 58%)}
+.person3 img{top:1%}
+#fy-banner .architecture img,#fy-banner .soft-person img {inset:auto;max-width:none;} #fy-banner .architecture .assembly{left:0;bottom:-5%;width:67%;height:91%;object-position:center 45%;filter:grayscale(1) contrast(1.04)!important;object-fit:cover!important;} #fy-banner .architecture .bluehouse{right:0;bottom:0;width:48%;height:72%;object-position:center 45%;filter:grayscale(1) contrast(1.04)!important;object-fit:cover!important;} #fy-banner .soft-person img{height:auto;filter:saturate(.72) contrast(.92)!important;object-fit:initial!important;} #fy-banner .person1 img{width:112%;left:-6%;top:-3%} #fy-banner .person2 img{width:100%;left:0;top:-2%} #fy-banner .person3 img{width:230%;left:-62%;top:1%!important;mask-image:radial-gradient(ellipse 30% 58% at 49% 40%,#000 58%,#000a 81%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 30% 58% at 49% 40%,#000 58%,#000a 81%,transparent 100%)} @media(max-width:550px){#fy-banner .banner-title{font-size:clamp(21px,6.1vw,34px);letter-spacing:-.6px}}
+
+/* V28: responsive desktop width and readable light-theme controls. */
+body.fifth-year .container {width:min(1200px,92vw)!important;max-width:1200px!important;}
+body.fifth-year #game_window {width:100%!important;max-width:none!important;box-sizing:border-box!important;}
+body.fifth-year #game_window button,body.fifth-year #game_window input[type="button"],body.fifth-year #game_window input[type="submit"],body.fifth-year #game_window select,body.fifth-year #game_window select option,body.fifth-year #game_window #game_start {color:#24232a!important;-webkit-text-fill-color:#24232a!important;background-color:#f6f5f7!important;}
+body.fifth-year #game_window #game_start {outline:none!important;box-shadow:none!important;}
+body.fifth-year .container :is(.footer,h4,label) {color:#473967;}
+body.fifth-year .container :is(select,option) {color:#24232a!important;-webkit-text-fill-color:#24232a!important;background-color:#f6f5f7!important;}
+body.fifth-year #fy-banner .banner-title {position:absolute;z-index:3;left:4.8%;top:50%;transform:translateY(-50%);font:italic 700 clamp(23px,4vw,60px)/1.1 Georgia,serif;color:#fff;white-space:nowrap;letter-spacing:-1px;text-shadow:0 1px 4px #382a5577;pointer-events:none;}
+@media(max-width:700px){body.fifth-year .container{width:100%!important;max-width:100%!important;}body.fifth-year #fy-banner .banner-title{font-size:clamp(18px,5vw,34px);}}
+    `;
+    document.head.appendChild(style);
+    document.body.classList.add('fifth-year');
+    var cover = document.createElement('div');
+    cover.id = 'fy-banner';
+    cover.innerHTML = "<div aria-hidden=\"true\" class=\"architecture\"><img alt=\"\" class=\"assembly\" src=\"" + ASSET_LAYER0 + "\"/><img alt=\"\" class=\"bluehouse\" src=\"" + ASSET_LAYER1 + "\"/></div><div class=\"rim-group\"><div class=\"soft-person person1\" style=\"--rim:#397de8\"><img alt=\"Supplied press photograph 1\" src=\"" + ASSET_LAYER2 + "\"/></div><div class=\"soft-person person2\" style=\"--rim:#e95662\"><img alt=\"Supplied press photograph 2\" src=\"" + ASSET_LAYER3 + "\"/></div><div class=\"soft-person person3\" style=\"--rim:#f49a47\"><img alt=\"Supplied press photograph 3\" src=\"" + ASSET_LAYER4 + "\"/></div></div><div class=\"banner-title\">2030: The Sixth</div><span>REPUBLIC OF KOREA \u00a0 / \u00a0 2025\u20142030</span>";
+    if (banner && banner.parentNode) {
+        banner.style.display = 'none';
+        banner.parentNode.insertBefore(cover, banner);
+    }
+    var prologue = document.createElement('section');
+    prologue.id = 'fy-prologue';
+    prologue.innerHTML = `<h3>The Mandate</h3>
+      <figure><img alt="Presidential inauguration"/></figure>
+      <p>It is the morning of June 4, 2025. The votes have been counted, and a new president is taking office.</p>
+      <p>There is a cabinet to assemble, a budget to negotiate and an opposition that will have its own plans for the next five years. By the time the country returns to the polls, the names on the ballot may be quite different from those anyone expects today.</p>
+      <p>For now, there is work to do.</p>
+      <p class="fy-disclaimer">A fictional scenario inspired by contemporary Korean politics. Future events and dialogue are invented.</p>`;
+    var scene = prologue.querySelector('img');
+    scene.src = config.cover;
+    scene.addEventListener('error', function () { scene.style.display = 'none'; }, {once:true});
+    intro.insertBefore(prologue, intro.firstChild);
+    if (heading) heading.style.display = 'none';
+    if (list) list.style.display = 'none';
+    start.textContent = 'Take office.';
+    if (title) title.textContent = config.title;
+    document.title = config.title;
+    // Independent soundtrack strip: never replaces engine controls.
+    var sound = document.createElement('section');
+    sound.id = 'fy-sound';
+    sound.setAttribute('aria-label', 'Soundtrack');
+    sound.innerHTML = `<img class="fy-art" alt="Soundtrack artwork">
+      <div><div class="fy-track-title"></div><div class="fy-artist"></div><div class="fy-status" aria-live="polite"></div></div>
+      <div class="fy-controls"><button type="button" data-action="prev" aria-label="Previous track">◀◀</button><button type="button" data-action="play" aria-label="Play">▶</button><button type="button" data-action="next" aria-label="Next track">▶▶</button></div>
+      <div class="fy-progress"><input type="range" min="0" max="1000" value="0" aria-label="Playback position"><div class="fy-time"><span>0:00</span><span>0:00</span></div></div>
+      <div class="fy-volume"><button type="button" data-action="mute" aria-label="Mute">VOL</button><input type="range" min="0" max="1" step="0.01" value="0.35" aria-label="Volume"></div>`;
+    game.insertAdjacentElement('afterend', sound);
+    var audio = document.createElement('audio');
+    audio.preload = 'metadata'; audio.volume = 0.35; audio.loop = false;
+    sound.appendChild(audio);
+    var tracks = config.tracks.filter(function(t){return t.url && t.url.trim();});
+    var trackIndex = 0;
+    var play = sound.querySelector('[data-action=play]');
+    var seek = sound.querySelector('.fy-progress input');
+    var volume = sound.querySelector('.fy-volume input');
+    var mute = sound.querySelector('[data-action=mute]');
+    var status = sound.querySelector('.fy-status');
+    var art = sound.querySelector('.fy-art');
+    art.onerror = function(){if(art.getAttribute('src') !== staffArtwork) art.src=staffArtwork;};
+    function formatTime(t){return Number.isFinite(t) ? Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0') : '0:00';}
+    function updateAudio(){
+        var times=sound.querySelectorAll('.fy-time span');
+        times[0].textContent=formatTime(audio.currentTime); times[1].textContent=formatTime(audio.duration);
+        seek.value=Number.isFinite(audio.duration)&&audio.duration>0 ? audio.currentTime/audio.duration*1000 : 0;
+        seek.disabled=!Number.isFinite(audio.duration)||audio.duration<=0;
+        play.textContent=audio.paused?'▶':'Ⅱ'; play.setAttribute('aria-label',audio.paused?'Play':'Pause');
+    }
+    function tryPlay(){
+        status.textContent='Loading audio…';
+        audio.play().catch(function(err){
+            if(err.name==='AbortError')return;
+            status.textContent=err.name==='NotAllowedError'?'Press Play to start playback.':'Playback unavailable. Check the audio URL.';
+            updateAudio();
+        });
+    }
+    function loadTrack(index, autoplay){
+        if(!tracks.length)return;
+        trackIndex=(index+tracks.length)%tracks.length;
+        var track=tracks[trackIndex];
+        audio.loop=tracks.length===1;
+        audio.src=track.url; art.src=track.artwork||staffArtwork;
+        sound.querySelector('.fy-track-title').textContent=track.title;
+        sound.querySelector('.fy-artist').textContent=track.artist||'';
+        status.textContent=(trackIndex+1)+' / '+tracks.length+' · SOUNDTRACK';
+        audio.load(); updateAudio(); if(autoplay)tryPlay();
+    }
+    play.onclick=function(){if(audio.paused)tryPlay();else audio.pause();};
+    sound.querySelector('[data-action=prev]').onclick=function(){loadTrack(trackIndex-1,!audio.paused);};
+    sound.querySelector('[data-action=next]').onclick=function(){loadTrack(trackIndex+1,!audio.paused);};
+    seek.oninput=function(){if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=Number(seek.value)*audio.duration/1000;};
+    volume.oninput=function(){audio.volume=Number(volume.value);audio.muted=false;mute.textContent='VOL';};
+    mute.onclick=function(){audio.muted=!audio.muted;mute.textContent=audio.muted?'OFF':'VOL';};
+    ['timeupdate','loadedmetadata','play','pause','durationchange'].forEach(function(name){audio.addEventListener(name,updateAudio);});
+    audio.addEventListener('playing',function(){status.textContent=(trackIndex+1)+' / '+tracks.length+' · PLAYING';});
+    audio.addEventListener('pause',function(){if(!audio.error)status.textContent=(trackIndex+1)+' / '+tracks.length+' · PAUSED';});
+    audio.addEventListener('waiting',function(){if(!audio.paused)status.textContent='Buffering…';});
+    audio.addEventListener('ended',function(){if(tracks.length>1)loadTrack(trackIndex+1,true);});
+    audio.addEventListener('error',function(){status.textContent='Audio could not be loaded.';});
+    function startSound(){if(tracks.length&&audio.paused)tryPlay();}
+    if(tracks.length){loadTrack(0,false);start.addEventListener('click',startSound,{once:true});}
+    else {art.src=staffArtwork;sound.querySelector('.fy-track-title').textContent='2030: The Sixth';sound.querySelector('.fy-artist').textContent='Original soundtrack';status.textContent='No tracks configured';sound.querySelectorAll('button,input').forEach(function(el){el.disabled=true;});}
+    // Keep the engine theme synchronized as well as the scoped CSS.
+    // Only fields observed in the supplied working mod example are changed.
+    var theme = null;
+    try {
+        if (typeof nct_stuff !== 'undefined' && nct_stuff.themes) {
+            theme = nct_stuff.themes[nct_stuff.selectedTheme];
+            if (theme) {
+                previousTheme = {coloring_window:theme.coloring_window,
+                    coloring_title:theme.coloring_title,text_col:theme.text_col};
+                theme.coloring_window = '#f6f5f8';
+                theme.coloring_title = '#55447e';
+                theme.text_col = '#24232a';
+            }
+        }
+    } catch (err) { console.warn('2030: The Sixth: theme fallback', err); }
+    // CTS rebuilds the interior during navigation. Observe only the game subtree.
+    // No click interception, no polling, no replacement of CTS start handlers.
+    function fitCandidatePortrait() {
+        // Identify the candidate by its own GIF, not by a generic image selector.
+        var portrait = Array.from(game.querySelectorAll('img')).find(function(img){
+            return img.getAttribute('src') === candidateGif;
+        });
+        if (!portrait || portrait.classList.contains('sixth-candidate-portrait')) return;
+        portrait.classList.add('sixth-candidate-portrait');
+        var panel = portrait.parentElement;
+        // Find the first ancestor containing both the portrait and candidate details.
+        while(panel && panel !== game && panel.id !== 'below_header' &&
+              !/Lee Jae Myung/i.test(panel.textContent)) panel = panel.parentElement;
+        if (!panel || panel === game || panel.id === 'below_header' || /inner_window/.test(panel.className || '')) return;
+        var branch = portrait;
+        while(branch.parentElement && branch.parentElement !== panel) branch = branch.parentElement;
+        if (branch !== portrait && !branch.textContent.trim()) branch.classList.add('sixth-candidate-image-host');
+        // Retain the engine's table layout when it uses table cells.
+        var card = panel;
+        if (panel.tagName === 'TR') card = panel.closest('table') || panel;
+        if (card.tagName !== 'TD' && card.tagName !== 'TH') card.classList.add('sixth-candidate-card');
+        if (!/^(TABLE|TBODY|TR|TD|TH)$/.test(panel.tagName)) panel.classList.add('sixth-candidate-flow');
+        Array.from(panel.children).forEach(function(child){
+            if (child !== branch && !child.contains(portrait)) child.classList.add('sixth-candidate-copy');
+        });
+    }
+    // CTS native game-type registry; ID 0 is direct popular voting.
+    var modeDescription = '<p><strong>Use the default method of deciding the winner in the Korean presidential election.</strong></p><p>In the Korean presidential election, the candidate who receives votes more than any other opponents is elected president. Regardless of the majority, you just need to have the most to win. For example, in the historical 2022 presidential election, Yoon Suk-yeol won 48.6 percent of the vote, beating Lee Jae-myung, who won only 47.8 percent of the vote.</p>';
+    var originalTypes = e.game_types, originalDefault = e.default_game_type;
+    function configureMode() {
+        if (!Array.isArray(e.game_types)) return;
+        var direct = e.game_types.find(function(t){return Number(t.id) === 0;});
+        if (!direct || typeof direct.fn !== 'function') return;
+        e.game_types = e.game_types.map(function(t){
+            return Object.assign({}, t, Number(t.id) === 0 ? {name:'Plurality Voting',desc:modeDescription,active:true} : {active:false});
+        });
+        e.default_game_type = 0;
+    }
+    configureMode();
+    // Capture the native Continue/Back click before the delegated body handler.
+    // Use native navigation functions, keeping the compatibility running mate.
+    function skipMateNavigation(event) {
+        var target = event.target.closest('#candidate_id_button,#opponent_selection_id_back');
+        if (!target || !game.contains(target) || e.code2Loaded) return;
+        if (target.id === 'candidate_id_button') {
+            var candidate = game.querySelector('#candidate_id');
+            if (!candidate || Number(candidate.value) !== config.playerId || typeof renderOptions !== 'function') return;
+            configureMode();
+            event.preventDefault(); event.stopPropagation();
+            e.candidate_id = Number(candidate.value);
+            e.running_mate_id = config.staffId;
+            renderOptions(e.election_id || config.electionId, e.candidate_id, String(config.staffId));
+        } else if (typeof candSel === 'function') {
+            event.preventDefault(); event.stopPropagation();
+            candSel(event);
+        }
+    }
+    game.addEventListener('click', skipMateNavigation, true);
+    function keepTitle() {
+        game.querySelectorAll('h2,h3,h4,label').forEach(function(el){
+            if (/^Please select the election you will run in:\s*$/i.test(el.textContent.trim())) {
+                el.textContent = 'The Election:';
+            }
+        });
+        fitCandidatePortrait();
+
+        var layout = game.querySelector('#sixth-election-layout');
+        if (layout) {
+            var legacy = Array.from(game.querySelectorAll('img')).find(function(img){return img.getAttribute('src') === nativeSlot || img.src === nativeSlot;});
+            if (legacy && !layout.contains(legacy)) {
+                var common = layout.parentElement;
+                while(common && common !== game && !common.contains(legacy)) common = common.parentElement;
+                if(common && common !== game) {
+                    if (!/^(TABLE|TBODY|TR|TD)$/.test(common.tagName) && !/inner_window/.test(common.className || "") && common.id !== "below_header") common.classList.add("sixth-election-shell");
+                    var oldBranch = legacy;
+                    while(oldBranch.parentElement && oldBranch.parentElement !== common && !oldBranch.parentElement.contains(layout) && oldBranch.parentElement.textContent.trim() === '') oldBranch = oldBranch.parentElement;
+                    oldBranch.classList.add('sixth-native-slot');
+                    var copyBranch = layout.parentElement;
+                    while(copyBranch && copyBranch !== common) {copyBranch.classList.add('sixth-copy-host'); copyBranch = copyBranch.parentElement;}
+                    // If the engine uses a table, retain its structure but remove the empty column.
+                    if(common.tagName === 'TR' && copyBranch === common) {
+                        var cell = layout.closest('td'); if(cell && cell.colSpan !== 2) cell.colSpan = 2;
+                    }
+                } else { legacy.classList.add('sixth-native-slot'); }
+            }
+        }
+
+        if (layout) {
+            var shell = layout.closest('#election_summary');
+            if (shell) {
+                shell.classList.add('sixth-election-shell');
+                for (var host = layout.parentElement; host && host !== shell; host = host.parentElement) {
+                    if (!/^(TABLE|TBODY|TR|TD)$/.test(host.tagName)) host.classList.add('sixth-copy-host');
+                }
+                var outer = shell.parentElement;
+                if (outer && outer !== game && outer.id !== 'below_header' && !/inner_window/.test(outer.className || '') && outer.children.length === 1) outer.classList.add('sixth-election-shell');
+            }
+        }
+        // CTS may keep a fixed-height light outer box around the summary.
+        // Mark the summary and its nearest dedicated wrapper, not the full screen.
+        game.querySelectorAll('#election_summary,#candidate_summary,#running_mate_summary,[id$="_summary"]').forEach(function(panel){
+            panel.classList.add('fy-summary-shell');
+            var parent=panel.parentElement;
+            if(parent && parent!==game && parent.id!=='below_header' && !/inner_window/.test(parent.className||'')) parent.classList.add('fy-summary-shell');
+        });
+        game.querySelectorAll('#election_summary img,#candidate_summary img,#running_mate_summary img').forEach(function(img){
+            if(img.closest('#sixth-election-layout') || img.classList.contains('sixth-native-slot') || img.dataset.sixthImageReady)return;
+            img.dataset.sixthImageReady='1';
+            img.addEventListener('error',function(){
+                var panel=img.closest('#election_summary,#candidate_summary,#running_mate_summary');
+                var fallback=panel&&panel.id==='running_mate_summary'?staffArtwork:config.cover;
+                if(img.src!==fallback)img.src=fallback;
+            });
+        });
+        var h = game.querySelector('.game_header h2');
+        if (h && h.textContent !== config.title) h.textContent = config.title;
+    }
+    var observer = new MutationObserver(keepTitle);
+    observer.observe(game, {childList:true,subtree:true,characterData:true});
+    keepTitle();
+    window.term2030Cleanup = function () {
+        observer.disconnect();
+        game.removeEventListener('click', skipMateNavigation, true);
+        e.game_types = originalTypes;
+        e.default_game_type = originalDefault;
+        if (theme && previousTheme) Object.assign(theme, previousTheme);
+        document.body.classList.remove('fifth-year');
+        audio.pause(); start.removeEventListener('click',startSound); cover.remove(); prologue.remove(); style.remove(); sound.remove(); game.querySelectorAll('.fy-summary-shell,.sixth-native-slot,.sixth-copy-host,.sixth-election-shell,.sixth-candidate-card,.sixth-candidate-flow,.sixth-candidate-image-host,.sixth-candidate-copy,.sixth-candidate-portrait').forEach(function(el){el.classList.remove('fy-summary-shell','sixth-native-slot','sixth-copy-host','sixth-election-shell','sixth-candidate-card','sixth-candidate-flow','sixth-candidate-image-host','sixth-candidate-copy','sixth-candidate-portrait');});
+        if (heading) heading.style.display = previous.heading;
+        if (list) list.style.display = previous.list;
+        if (banner) banner.style.display = previous.bannerDisplay;
+        if (title) title.textContent = previous.title;
+        start.innerHTML = previous.button;
+        document.title = previous.documentTitle;
+    };
+})();
