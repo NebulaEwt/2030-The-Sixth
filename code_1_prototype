@@ -1,4 +1,4 @@
-// 2030: The Sixth | Code 1 v34 | Night edition
+// 2030: The Sixth | Code 1 v35 | Night edition
 // Scenario data and presentation. Government events and succession belong in Code 2.
 (function () {
     var e = campaignTrail_temp;
@@ -33,7 +33,7 @@
     }
     e.election_json = [record('election', config.electionId, {
         year: 2030, summary: '<div id="sixth-election-layout"><figure class="sixth-election-photo"><img alt="Archival photograph supplied by the mod author" src="' + suppliedPhoto + '"></figure><div class="sixth-election-copy">' + summary + '</div></div>', image_url: nativeSlot,
-        winning_electoral_vote_number: 270, // Placeholder; replace the results logic in Code 2.
+        winning_electoral_vote_number: 9, // CTS compatibility only. Direct popular vote is mode 0.
         advisor_url: config.advisor, recommended_reading: '',
         has_visits: 0, no_electoral_majority_image: ''
     })];
@@ -56,13 +56,17 @@
         person(config.playerId, 'Lee Jae Myung', 1, 1, summary, candidateGif),
         person(config.staffId, 'Presidential Office', 0, 0, '<p>Begin the administration.</p>', config.advisor || staffArtwork)
     ];
-    e.candidate_json[0].fields.party = 'Democratic Party';
+    // Keep the incumbent on the opening screen. Party slots carry the vote.
+    Object.assign(e.candidate_json[0].fields,{party:'Democrats',color_hex:'#003C96',secondary_color_hex:'#A8C6F3'});
+    var opposition = person(2202,'',0,1,'',nativeSlot);
+    Object.assign(opposition.fields,{last_name:'People Power Party',party:'People Power Party',priority:2,color_hex:'#E61E2B',secondary_color_hex:'#F6B1B6'});
+    e.candidate_json.push(opposition);
     e.candidate_json[0].fields.state = 'Gyeonggi';
     e.candidate_json[1].fields.party = 'Administration';
     e.candidate_json[1].fields.state = 'Seoul';
     e.running_mate_json = [record('running_mate', 2401, {candidate: config.playerId, running_mate: config.staffId})];
-    e.opponents_default_json = [{election: config.electionId, candidates: [config.playerId]}];
-    e.opponents_weighted_json = [{election: config.electionId, candidates: [config.playerId]}];
+    e.opponents_default_json = [{election: config.electionId, candidates: [config.playerId,2202]}];
+    e.opponents_weighted_json = [{election: config.electionId, candidates: [config.playerId,2202]}];
     e.difficulty_level_json = [record('difficulty_level', 1, {name: 'Canon', multiplier: 1})];
     e.global_parameter_json = [record('global_parameter', 1, {
         vote_variable: 1.125, max_swing: 0.12, start_point: 0.94,
