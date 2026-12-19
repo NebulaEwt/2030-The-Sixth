@@ -1,9 +1,4 @@
-
-
-
-
-
-// 2030: The Sixth | Code 1 v32
+// 2030: The Sixth | Code 1 v34 | Night edition
 // Scenario data and presentation. Government events and succession belong in Code 2.
 (function () {
     var e = campaignTrail_temp;
@@ -105,25 +100,25 @@
     var style = document.createElement('style');
     style.id = 'fifth-year-css';
     style.textContent = `
-      body.fifth-year {background:#55447e!important;color:#24232a;font-family:Arial,sans-serif;}
-      body.fifth-year .container {background:#55447e!important;}
-      body.fifth-year #game_window {background:#8173a8!important;border:1px solid #b4adc5!important;box-shadow:none!important;}
-      body.fifth-year #game_window .game_header {background:#55447e!important;border-bottom:1px solid #b4adc5;color:#473967!important;}
-      body.fifth-year #game_window .game_header h2 {font:900 clamp(30px,5.2vw,54px)/1.12 Arial,sans-serif!important;color:#473967!important;letter-spacing:-.035em;margin:0!important;padding:6px 8px!important;text-align:center;}
-      body.fifth-year #inner_window_1 {background:#f6f5f8!important;border:1px solid #c2bacd!important;color:#24232a!important;box-sizing:border-box;padding:22px 24px 28px!important;text-align:center;}
+      body.fifth-year {background:#332d4b!important;color:#24232a;font-family:Arial,sans-serif;}
+      body.fifth-year .container {background:#332d4b!important;}
+      body.fifth-year #game_window {background:#212032!important;border:1px solid #484558!important;box-shadow:none!important;}
+      body.fifth-year #game_window .game_header {background:#332d4b!important;border-bottom:1px solid #484558;color:#403459!important;}
+      body.fifth-year #game_window .game_header h2 {font:900 clamp(30px,5.2vw,54px)/1.12 Arial,sans-serif!important;color:#403459!important;letter-spacing:-.035em;margin:0!important;padding:6px 8px!important;text-align:center;}
+      body.fifth-year #inner_window_1 {background:#eeedf1!important;border:1px solid #534f62!important;color:#24232a!important;box-sizing:border-box;padding:22px 24px 28px!important;text-align:center;}
       #fy-banner {position:relative;overflow:hidden;width:100%;height:auto;aspect-ratio:900/299;background:#222c35;color:#f4eee4;text-align:left;}
       #fy-banner img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%;filter:grayscale(100%) brightness(.49);}
       #fy-banner .fy-cover-type {position:absolute;left:5%;bottom:12%;right:4%;font:900 clamp(30px,7vw,72px)/.95 Arial,sans-serif;letter-spacing:-.055em;text-shadow:0 2px 8px #16191d;}
-      #fy-banner .fy-cover-type small {display:block;font:700 clamp(10px,1.4vw,14px) Arial,sans-serif;letter-spacing:.18em;margin-bottom:12px;color:#473967;}
+      #fy-banner .fy-cover-type small {display:block;font:700 clamp(10px,1.4vw,14px) Arial,sans-serif;letter-spacing:.18em;margin-bottom:12px;color:#403459;}
       #fy-prologue {max-width:780px;margin:0 auto 20px;color:#24232a;font:15px/1.6 Arial,sans-serif;}
-      #fy-prologue h3 {font:700 20px Arial,sans-serif;color:#473967!important;margin:0 0 18px;}
+      #fy-prologue h3 {font:700 20px Arial,sans-serif;color:#403459!important;margin:0 0 18px;}
       #fy-prologue figure {margin:0 auto 20px;max-width:650px;}
       #fy-prologue figure img {display:block;width:100%;height:clamp(120px,19vw,185px);object-fit:cover;object-position:center 42%;border:1px solid #969b9e;filter:saturate(.55) brightness(.85);box-sizing:border-box;}
       #fy-prologue figcaption {font:11px Arial,sans-serif;text-align:right;margin-top:5px;color:#625970;}
       #fy-prologue a {color:#b9b9b9;}
       #fy-prologue p {margin:17px auto;max-width:720px;}
       #fy-prologue .fy-disclaimer {font-size:11px;color:#666666;margin:21px auto 0;}
-      body.fifth-year #inner_window_1 #game_start {background:#f6f5f7!important;color:#24232a!important;border:1px solid #8e899b!important;border-radius:0!important;padding:5px 17px!important;font:bold 14px Arial,sans-serif;box-shadow:none!important;cursor:pointer;}
+      body.fifth-year #inner_window_1 #game_start {background:#f6f5f7!important;color:#24232a!important;border:1px solid #91899e!important;border-radius:0!important;padding:5px 17px!important;font:bold 14px Arial,sans-serif;box-shadow:none!important;cursor:pointer;}
       body.fifth-year #inner_window_1 #game_start:hover {background:#fff!important;}
       body.fifth-year .footer {color:#ddd;}
 
@@ -145,18 +140,18 @@
           align-items:center;gap:20px;width:100%!important;max-width:none!important;
           height:auto!important;min-height:0!important;box-sizing:border-box!important;
           padding:14px!important;float:none!important;text-align:left;
-          border:1px solid #b4adc5!important;background:#f6f5f8!important;
+          border:1px solid #484558!important;background:#eeedf1!important;
       }
       #sixth-election-layout .sixth-election-photo {
           position:relative;display:block;margin:0!important;width:100%!important;
           min-width:0;overflow:hidden;line-height:0;box-sizing:border-box;
-          border:1px solid #b4adc5;box-shadow:0 0 8px #a7b9c333;
+          border:1px solid #484558;box-shadow:0 0 8px #a7b9c333;
       }
       body.fifth-year #game_window #sixth-election-layout .sixth-election-photo img {
           display:block!important;position:static!important;float:none!important;
           width:100%!important;height:auto!important;max-height:none!important;
           min-height:0!important;min-width:0!important;max-width:100%!important;
-          aspect-ratio:auto!important;object-fit:contain!important;margin:0!important;background:#55447e!important;
+          aspect-ratio:auto!important;object-fit:contain!important;margin:0!important;background:#332d4b!important;
           padding:0!important;border:0!important;filter:none!important;
       }
 
@@ -179,7 +174,7 @@
       body.fifth-year #game_window .sixth-candidate-card {
           height:auto!important;min-height:0!important;max-height:none!important;
           box-sizing:border-box!important;overflow:visible!important;
-          background:#f6f5f8!important;border:1px solid #b4adc5!important;
+          background:#eeedf1!important;border:1px solid #484558!important;
           outline:none!important;box-shadow:none!important;
       }
       body.fifth-year #game_window .sixth-candidate-flow {display:flow-root!important;}
@@ -202,7 +197,7 @@
           min-width:0!important;min-height:0!important;max-width:100%!important;
           max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;
           box-sizing:border-box!important;float:left!important;margin:0 20px 12px 0!important;
-          padding:0!important;border:1px solid #b4adc5!important;outline:0!important;
+          padding:0!important;border:1px solid #484558!important;outline:0!important;
           box-shadow:0 0 6px #a7b9c322!important;filter:none!important;
       }
       body.fifth-year #game_window .sixth-candidate-image-host img.sixth-candidate-portrait,
@@ -224,13 +219,13 @@
           color:#24232a!important;font:15px/1.5 Arial,sans-serif;
       }
       body.fifth-year #game_window [class*="inner_window"] {
-          background:#f6f5f8!important;color:#24232a!important;
-          border:1px solid #c2bacd!important;box-shadow:none!important;
+          background:#eeedf1!important;color:#24232a!important;
+          border:1px solid #534f62!important;box-shadow:none!important;
           border-radius:0!important;
       }
       body.fifth-year #game_window h2,
       body.fifth-year #game_window h3,
-      body.fifth-year #game_window h4 {color:#473967!important;font-family:Arial,sans-serif;}
+      body.fifth-year #game_window h4 {color:#403459!important;font-family:Arial,sans-serif;}
       body.fifth-year #game_window p,
       body.fifth-year #game_window li,
       body.fifth-year #game_window label {font-family:Arial,sans-serif;color:inherit;line-height:1.6;}
@@ -239,56 +234,56 @@
       body.fifth-year #game_window input[type="submit"],
       body.fifth-year #game_window select {
           background:#f6f5f7!important;color:#24232a!important;
-          border:1px solid #8e899b!important;border-radius:0!important;
+          border:1px solid #91899e!important;border-radius:0!important;
           font:14px Arial,sans-serif;box-shadow:none!important;
       }
       body.fifth-year #game_window button:hover {background:#fff!important;}
-      body.fifth-year #game_window a {color:#473967;}
+      body.fifth-year #game_window a {color:#403459;}
       body.fifth-year #game_window #election_summary,
       body.fifth-year #game_window #candidate_summary,
       body.fifth-year #game_window #running_mate_summary {
-          background:#f6f5f8!important;color:#24232a!important;
-          border-color:#b4adc5!important;font:15px/1.6 Arial,sans-serif;
+          background:#eeedf1!important;color:#24232a!important;
+          border-color:#484558!important;font:15px/1.6 Arial,sans-serif;
       }
-      body.fifth-year #game_window #bottomBar {background:#f6f5f8!important;color:#24232a!important;border-color:#b4adc5!important;}
+      body.fifth-year #game_window #bottomBar {background:#eeedf1!important;color:#24232a!important;border-color:#484558!important;}
       body.fifth-year .footer button {border-radius:0;}
       body.fifth-year #game_window .fy-summary-shell,
       body.fifth-year #game_window .fy-summary-shell > div,
       body.fifth-year #game_window .fy-summary-shell > table,
       body.fifth-year #game_window .fy-summary-shell > table td {
-          background-color:#f6f5f8!important;color:#24232a!important;
+          background-color:#eeedf1!important;color:#24232a!important;
       }
-      body.fifth-year #game_window .fy-summary-shell {border-color:#b4adc5!important;}
-      #fy-sound {display:grid;grid-template-columns:76px minmax(110px,1fr) auto minmax(90px,1.4fr) auto;gap:14px;align-items:center;padding:9px 12px;margin:7px 0 12px;box-sizing:border-box;border:1px solid #b4adc5;border-top:3px solid #473967;background:#3c3451;color:#24232a;font:13px Arial,sans-serif;}
-      #fy-sound .fy-art {width:76px;height:76px;background:#8173a8;object-fit:cover;display:block;}
-      #fy-sound .fy-track-title {font-weight:bold;color:#473967;font-size:15px;overflow-wrap:anywhere;}
-      #fy-sound .fy-artist {color:#dcd0ff;margin-top:5px;}
-      #fy-sound .fy-status {font-size:10px;color:#dcd0ff;margin-top:7px;}
+      body.fifth-year #game_window .fy-summary-shell {border-color:#484558!important;}
+      #fy-sound {display:grid;grid-template-columns:76px minmax(110px,1fr) auto minmax(90px,1.4fr) auto;gap:14px;align-items:center;padding:9px 12px;margin:7px 0 12px;box-sizing:border-box;border:1px solid #484558;border-top:3px solid #403459;background:#191927;color:#24232a;font:13px Arial,sans-serif;}
+      #fy-sound .fy-art {width:76px;height:76px;background:#212032;object-fit:cover;display:block;}
+      #fy-sound .fy-track-title {font-weight:bold;color:#403459;font-size:15px;overflow-wrap:anywhere;}
+      #fy-sound .fy-artist {color:#c3bfd4;margin-top:5px;}
+      #fy-sound .fy-status {font-size:10px;color:#c3bfd4;margin-top:7px;}
       #fy-sound .fy-controls {display:flex;gap:5px;align-items:center;}
       #fy-sound button {border:0;background:transparent;color:#24232a;cursor:pointer;padding:6px;font:18px Arial,sans-serif;}
-      #fy-sound button:hover {color:#473967;}
+      #fy-sound button:hover {color:#403459;}
       #fy-sound button:disabled {opacity:.35;cursor:default;}
-      #fy-sound button[data-action=play] {font-size:27px;color:#473967;min-width:36px;}
-      #fy-sound input[type=range] {width:100%;accent-color:#473967;cursor:pointer;margin:0;}
-      #fy-sound .fy-time {display:flex;justify-content:space-between;color:#dcd0ff;font:11px monospace;margin-top:5px;}
+      #fy-sound button[data-action=play] {font-size:27px;color:#403459;min-width:36px;}
+      #fy-sound input[type=range] {width:100%;accent-color:#403459;cursor:pointer;margin:0;}
+      #fy-sound .fy-time {display:flex;justify-content:space-between;color:#c3bfd4;font:11px monospace;margin-top:5px;}
       #fy-sound .fy-volume {display:flex;align-items:center;gap:6px;width:100px;}
       #fy-sound .fy-volume button {font-size:12px;}
       @media(max-width:650px){#fy-sound{grid-template-columns:54px 1fr auto;gap:8px;}#fy-sound .fy-art{width:54px;height:54px;}#fy-sound .fy-progress{grid-column:1/3;}#fy-sound .fy-volume{width:85px;}}
 
-      body.fifth-year {background:linear-gradient(#65578e55,#32274d80),url("${ASSET_BACKGROUND}") center/cover fixed no-repeat!important;}
-      body.fifth-year .container {background:#dfdce6!important;width:min(1200px, 92vw)!important;max-width:1200px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box;}
+      body.fifth-year {background:linear-gradient(#15152c88,#0d0f20bc),url("${ASSET_BACKGROUND}") center/cover fixed no-repeat!important;}
+      body.fifth-year .container {background:#151624!important;width:min(1200px, 92vw)!important;max-width:1200px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box;}
       body.fifth-year #game_window .game_header h2 {font:italic 700 clamp(29px,4vw,43px)/1.15 Georgia,serif!important;color:#fff!important;letter-spacing:-1px!important;padding:10px!important;}
-      body.fifth-year #game_window .game_header {background:#55447e!important;color:#fff!important;}
-      #fy-banner {aspect-ratio:3.24/1!important;background:#8173a8;}
+      body.fifth-year #game_window .game_header {background:#332d4b!important;color:#fff!important;}
+      #fy-banner {aspect-ratio:3.24/1!important;background:#212032;}
       #fy-banner img {filter:none!important;object-fit:contain!important;object-position:center!important;}
       #fy-prologue figure img {filter:saturate(.85)!important;}
-      body.fifth-year #game_window {background:#8173a8!important;}
-      #fy-sound {background:#3c3451!important;color:#e9e5f4!important;border:2px groove #b7aecb!important;}
+      body.fifth-year #game_window {background:#212032!important;}
+      #fy-sound {background:#191927!important;color:#e9e5f4!important;border:2px groove #464458!important;}
       #fy-sound .fy-track-title,#fy-sound button,#fy-sound button[data-action=play] {color:#e9e5f4!important;}
-      #fy-sound .fy-artist,#fy-sound .fy-status,#fy-sound .fy-time {color:#dcd0ff!important;}
+      #fy-sound .fy-artist,#fy-sound .fy-status,#fy-sound .fy-time {color:#c3bfd4!important;}
       body.fifth-year #game_window #game_start {outline:none!important;box-shadow:none!important;}
 
-#fy-banner{height:clamp(140px,25vw,244px);display:flex;overflow:hidden;background:#433969;border:1px solid #b4adc5;position:relative}
+#fy-banner{height:clamp(140px,25vw,244px);display:flex;overflow:hidden;background:#433969;border:1px solid #484558;position:relative}
 #fy-banner .wide{width:72%;object-fit:cover;object-position:45% center;filter:saturate(.85) contrast(1.05)}
 #fy-banner .portrait{width:28%;object-fit:cover;object-position:center 32%;border-left:3px solid #b1a8cf;filter:saturate(.7)}
 #fy-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#241c5366,transparent 65%);pointer-events:none}
@@ -362,11 +357,69 @@ body.fifth-year .container {width:min(1200px,92vw)!important;max-width:1200px!im
 body.fifth-year #game_window {width:100%!important;max-width:none!important;box-sizing:border-box!important;}
 body.fifth-year #game_window button,body.fifth-year #game_window input[type="button"],body.fifth-year #game_window input[type="submit"],body.fifth-year #game_window select,body.fifth-year #game_window select option,body.fifth-year #game_window #game_start {color:#24232a!important;-webkit-text-fill-color:#24232a!important;background-color:#f6f5f7!important;}
 body.fifth-year #game_window #game_start {outline:none!important;box-shadow:none!important;}
-body.fifth-year .container :is(.footer,h4,label) {color:#473967;}
+body.fifth-year .container :is(.footer,h4,label) {color:#403459;}
 body.fifth-year .container :is(select,option) {color:#24232a!important;-webkit-text-fill-color:#24232a!important;background-color:#f6f5f7!important;}
 body.fifth-year #fy-banner .banner-title {position:absolute;z-index:3;left:4.8%;top:50%;transform:translateY(-50%);font:italic 700 clamp(23px,4vw,60px)/1.1 Georgia,serif;color:#fff;white-space:nowrap;letter-spacing:-1px;text-shadow:0 1px 4px #382a5577;pointer-events:none;}
 @media(max-width:700px){body.fifth-year .container{width:100%!important;max-width:100%!important;}body.fifth-year #fy-banner .banner-title{font-size:clamp(18px,5vw,34px);}}
-    `;
+
+/* V33: mobile / short landscape; keep desktop theme and engine controls. */
+body.fifth-year {-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+@media (max-width:700px), (pointer:coarse) and (max-height:600px) and (max-width:1200px) {
+  body.fifth-year .container {width:100%!important;max-width:100%!important;min-width:0!important;padding:6px!important;}
+  body.fifth-year #game_window,body.fifth-year #below_header {width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;box-sizing:border-box!important;overflow:visible!important;font:15px/1.45 Arial,sans-serif!important;}
+  body.fifth-year #game_window .game_header h2 {font:italic bold clamp(24px,6vw,34px)/1.15 Georgia,serif!important;padding:8px!important;}
+  body.fifth-year #game_window :is([id*="inner_window"],[class*="inner_window"],.fy-summary-shell) {max-width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;box-sizing:border-box!important;}
+  body.fifth-year #inner_window_1 {padding:12px!important;}
+  body.fifth-year #game_window :is(h1,h2,h3,h4,h5) {font-size:clamp(17px,4.5vw,21px)!important;line-height:1.3!important;overflow-wrap:anywhere;}
+  body.fifth-year #game_window :is(p,li,label,td,th) {font-size:15px!important;line-height:1.45!important;overflow-wrap:break-word;}
+  body.fifth-year #game_window :is(button,input[type="button"],input[type="submit"],select) {font-size:14px!important;line-height:1.25!important;min-height:36px;padding:6px 9px!important;max-width:100%;white-space:normal;}
+  body.fifth-year #game_window .sixth-mode-description {font:15px/1.45 Arial,sans-serif!important;text-align:left!important;max-width:100%;overflow-wrap:break-word;}
+  body.fifth-year #game_window .sixth-mode-description p {font:inherit!important;margin:8px 0!important;}
+  body.fifth-year #fy-banner .banner-title {font-size:clamp(19px,5vw,36px);letter-spacing:-.5px;}
+  #fy-sound {grid-template-columns:48px minmax(0,1fr) auto!important;gap:7px!important;padding:8px!important;}
+  #fy-sound .fy-art {width:48px!important;height:48px!important;max-width:48px!important;max-height:48px!important;}
+  #fy-sound .fy-progress {grid-column:1/3;min-width:0;}
+  #fy-sound .fy-volume {width:76px;max-width:100%;}
+  #fy-sound .fy-controls {gap:0;}
+  #fy-sound .fy-controls button {padding:4px;}
+  body.fifth-year #game_window .sixth-feedback-dialog {position:fixed!important;z-index:11000!important;inset:auto!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;float:none!important;margin:0!important;box-sizing:border-box!important;width:min(520px,calc(100vw - 24px))!important;min-width:0!important;max-width:calc(100vw - 24px)!important;height:auto!important;min-height:0!important;max-height:calc(100vh - 28px)!important;max-height:calc(100dvh - 28px)!important;overflow:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#eeedf1!important;color:#24232a!important;}
+  body.fifth-year #game_window .sixth-feedback-dialog :is(div,section,article,table,tbody,tr,td,p,header,footer) {max-width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;box-sizing:border-box!important;}
+  body.fifth-year #game_window .sixth-feedback-dialog :is(h1,h2,h3,h4,.sixth-feedback-title) {font:700 20px/1.3 Arial,sans-serif!important;margin:0!important;padding:8px!important;background:#514078!important;color:#fff!important;}
+  body.fifth-year #game_window .sixth-feedback-dialog :is(p,td,div,span,strong,b):not(.sixth-feedback-title) {font-size:15px!important;line-height:1.45!important;overflow-wrap:break-word;}
+  body.fifth-year #game_window .sixth-feedback-dialog :is(div,section,article,p,header,footer):not(.sixth-feedback-title) {position:static!important;inset:auto!important;transform:none!important;}
+  body.fifth-year #game_window .sixth-feedback-dialog img {max-width:100%!important;width:auto!important;height:auto!important;max-height:105px!important;object-fit:contain!important;margin:6px auto!important;}
+  body.fifth-year #game_window .sixth-feedback-dialog :is(button,input[type="button"],input[type="submit"]) {position:static!important;margin:6px 4px!important;min-height:36px!important;}
+  body.fifth-year #game_window .sixth-feedback-dialog .sixth-feedback-flow {position:relative!important;inset:auto!important;float:none!important;margin:0 auto!important;width:100%!important;padding:8px!important;display:block!important;transform:none!important;}
+  body.fifth-year #game_window .sixth-feedback-dialog .sixth-empty-feedback-art {display:none!important;}
+  body.fifth-year #game_window .sixth-results-panel {width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;float:none!important;position:relative!important;inset:auto!important;box-sizing:border-box!important;overflow-wrap:anywhere;}
+}
+
+    
+/* Night edition — muted paper for native CTS text, ink for the frame. */
+body.fifth-year .container {box-shadow:0 14px 48px #08091866;}
+body.fifth-year #fy-banner {background:linear-gradient(110deg,#393750,#584f72 56%,#302c46);box-sizing:border-box;border-color:#4d4a60;}
+body.fifth-year #fy-banner .architecture img {mix-blend-mode:screen;opacity:.31;}
+body.fifth-year #fy-banner:after {background:linear-gradient(90deg,#12132599,transparent 60%),linear-gradient(0deg,#1213238a,transparent 48%);}
+body.fifth-year #fy-banner .banner-title {color:#faf7f0;text-shadow:0 2px 8px #11112677;}
+body.fifth-year #fy-banner span {color:#dfdaea;}
+body.fifth-year #game_window .game_header {background:#262437!important;border-bottom:1px solid #82749d!important;}
+body.fifth-year #game_window .game_header h2 {color:#f6f2ed!important;}
+body.fifth-year #game_window #inner_window_1 {background:#222233!important;color:#e9e7ee!important;border-color:#464357!important;}
+body.fifth-year #game_window #fy-prologue {color:#e9e7ee;}
+body.fifth-year #game_window #fy-prologue h3 {color:#d9ccef!important;font:italic bold 23px Georgia,serif;}
+body.fifth-year #fy-prologue .fy-disclaimer {color:#bcb7ce;}
+body.fifth-year #fy-prologue figure img {border-color:#605975;filter:saturate(.72) brightness(.87)!important;}
+body.fifth-year #game_window #bottomBar {background:#dedbe6!important;color:#24232a!important;}
+body.fifth-year #game_window :is(button,input[type="button"],input[type="submit"],#game_start) {background:#393353!important;color:#fbf9ff!important;-webkit-text-fill-color:#fbf9ff!important;border:1px solid #786d93!important;padding:6px 14px;cursor:pointer;}
+body.fifth-year #game_window :is(button,input[type="button"],input[type="submit"],#game_start):hover {background:#50466d!important;}
+body.fifth-year #game_window input[type=radio],body.fifth-year #fy-sound input[type=range] {accent-color:#9681c1;}
+body.fifth-year #fy-sound {border:1px solid #49465c!important;border-top:2px solid #8978a9!important;}
+body.fifth-year #fy-sound button[data-action=play] {color:#d9c9ff!important;}
+body.fifth-year #game_window .sixth-feedback-dialog {background:#eeedf1!important;color:#24232a!important;border:1px solid #625876!important;box-shadow:0 16px 46px #0b0d1c66;}
+body.fifth-year #game_window .sixth-feedback-dialog .sixth-feedback-title {background:#393353!important;color:#faf8ff!important;}
+body.fifth-year .container .footer {color:#cbc6db;}
+body.fifth-year #game_window #inner_window_1 #game_start {background:#45395f!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#9586b4!important;}
+`;
     document.head.appendChild(style);
     document.body.classList.add('fifth-year');
     var cover = document.createElement('div');
@@ -466,8 +519,8 @@ body.fifth-year #fy-banner .banner-title {position:absolute;z-index:3;left:4.8%;
             if (theme) {
                 previousTheme = {coloring_window:theme.coloring_window,
                     coloring_title:theme.coloring_title,text_col:theme.text_col};
-                theme.coloring_window = '#f6f5f8';
-                theme.coloring_title = '#55447e';
+                theme.coloring_window = '#eeedf1';
+                theme.coloring_title = '#332d4b';
                 theme.text_col = '#24232a';
             }
         }
@@ -499,7 +552,7 @@ body.fifth-year #fy-banner .banner-title {position:absolute;z-index:3;left:4.8%;
         });
     }
     // CTS native game-type registry; ID 0 is direct popular voting.
-    var modeDescription = '<p><strong>Use the default method of deciding the winner in the Korean presidential election.</strong></p><p>In the Korean presidential election, the candidate who receives votes more than any other opponents is elected president. Regardless of the majority, you just need to have the most to win. For example, in the historical 2022 presidential election, Yoon Suk-yeol won 48.6 percent of the vote, beating Lee Jae-myung, who won only 47.8 percent of the vote.</p>';
+    var modeDescription = '<div class="sixth-mode-description"><p><strong>Use the default method of deciding the winner in the Korean presidential election.</strong></p><p>In the Korean presidential election, the candidate who receives votes more than any other opponents is elected president. Regardless of the majority, you just need to have the most to win. For example, in the historical 2022 presidential election, Yoon Suk-yeol won 48.6 percent of the vote, beating Lee Jae-myung, who won only 47.8 percent of the vote.</p></div>';
     var originalTypes = e.game_types, originalDefault = e.default_game_type;
     function configureMode() {
         if (!Array.isArray(e.game_types)) return;
@@ -530,7 +583,39 @@ body.fifth-year #fy-banner .banner-title {position:absolute;z-index:3;left:4.8%;
         }
     }
     game.addEventListener('click', skipMateNavigation, true);
+    function fitNativeMobilePanels() {
+        var nodes = Array.from(game.querySelectorAll('h1,h2,h3,h4,h5,div,p,span,td,strong,b'));
+        var controls = 'button,input[type="button"],input[type="submit"],a,[role="button"]';
+        var plain = function(el){return (el.value || el.textContent || '').trim().replace(/\s+/g,' ');};
+        var heading = nodes.find(function(el){return /^Advisor Feedback$/i.test(plain(el)) && !Array.from(el.children).some(function(ch){return /^Advisor Feedback$/i.test(plain(ch));});});
+        if (heading) {
+            var panel=heading.parentElement;
+            while(panel && panel!==game && panel.id!=='below_header' && !Array.from(panel.querySelectorAll(controls)).some(function(b){return /^OK[.!]?$/i.test(plain(b));})) panel=panel.parentElement;
+            if(panel && panel!==game && panel.id!=='below_header') {
+                panel.classList.add('sixth-feedback-dialog');
+                heading.classList.add('sixth-feedback-title');
+                // Only unwrap layout positioning in the dialog's own branches.
+                Array.from(panel.children).forEach(function(ch){
+                    if (/^(DIV|SECTION|ARTICLE|HEADER|FOOTER|P)$/.test(ch.tagName) && !ch.matches(controls) && !ch.contains(heading)) ch.classList.add('sixth-feedback-flow');
+                });
+                panel.querySelectorAll('img').forEach(function(im){
+                    var src=im.getAttribute('src');
+                    if(!src || (im.complete && im.naturalWidth===0)) {
+                        im.classList.add('sixth-empty-feedback-art');
+                        var host=im.parentElement;
+                        if(host!==panel && !host.textContent.trim() && !host.querySelector(controls) && host.querySelectorAll('img').length===1)host.classList.add('sixth-empty-feedback-art');
+                    }
+                });
+            }
+        }
+        nodes.filter(function(el){return /^(ELECTORAL VOTES|STATE RESULTS|POPULAR VOTES)$/i.test(plain(el))&&!Array.from(el.children).some(function(ch){return plain(ch)===plain(el);});}).forEach(function(el){
+            var panel=el.parentElement;
+            if(panel && panel!==game && panel.id!=='below_header' && !panel.querySelector('.sixth-feedback-dialog')) panel.classList.add('sixth-results-panel');
+        });
+    }
+
     function keepTitle() {
+        fitNativeMobilePanels();
         game.querySelectorAll('h2,h3,h4,label').forEach(function(el){
             if (/^Please select the election you will run in:\s*$/i.test(el.textContent.trim())) {
                 el.textContent = 'The Election:';
@@ -594,6 +679,7 @@ body.fifth-year #fy-banner .banner-title {position:absolute;z-index:3;left:4.8%;
     keepTitle();
     window.term2030Cleanup = function () {
         observer.disconnect();
+        game.querySelectorAll('.sixth-feedback-dialog,.sixth-feedback-title,.sixth-feedback-flow,.sixth-empty-feedback-art,.sixth-results-panel').forEach(function(el){el.classList.remove('sixth-feedback-dialog','sixth-feedback-title','sixth-feedback-flow','sixth-empty-feedback-art','sixth-results-panel');});
         game.removeEventListener('click', skipMateNavigation, true);
         e.game_types = originalTypes;
         e.default_game_type = originalDefault;
