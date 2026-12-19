@@ -1,4 +1,4 @@
-// 2030: The Sixth | Code 1 v35 | Night edition
+// 2030: The Sixth | Code 1 v38 | Night edition
 // Scenario data and presentation. Government events and succession belong in Code 2.
 (function () {
     var e = campaignTrail_temp;
@@ -47,7 +47,7 @@
             electoral_loss_message: '<p>The term has ended.</p>',
             no_electoral_majority_message: '<p>The term has ended.</p>',
             description_as_running_mate: score ? '' : description,
-            candidate_score: score
+            candidate_score: score, running_mate: id === config.staffId
         });
     }
     var candidateGif = ASSET_CANDIDATE;
@@ -60,6 +60,7 @@
     Object.assign(e.candidate_json[0].fields,{party:'Democrats',color_hex:'#003C96',secondary_color_hex:'#A8C6F3'});
     var opposition = person(2202,'',0,1,'',nativeSlot);
     Object.assign(opposition.fields,{last_name:'People Power Party',party:'People Power Party',priority:2,color_hex:'#E61E2B',secondary_color_hex:'#F6B1B6'});
+    e.candidate_json[1].fields.priority = 3;
     e.candidate_json.push(opposition);
     e.candidate_json[0].fields.state = 'Gyeonggi';
     e.candidate_json[1].fields.party = 'Administration';
