@@ -1,4 +1,4 @@
-// 2030: The Sixth | Code 1 v38 | Night edition
+// 2030: The Sixth | Code 1 v39 | Night edition
 // Scenario data and presentation. Government events and succession belong in Code 2.
 (function () {
     var e = campaignTrail_temp;
@@ -60,14 +60,21 @@
     Object.assign(e.candidate_json[0].fields,{party:'Democrats',color_hex:'#003C96',secondary_color_hex:'#A8C6F3'});
     var opposition = person(2202,'',0,1,'',nativeSlot);
     Object.assign(opposition.fields,{last_name:'People Power Party',party:'People Power Party',priority:2,color_hex:'#E61E2B',secondary_color_hex:'#F6B1B6'});
-    e.candidate_json[1].fields.priority = 3;
+    e.candidate_json[1].fields.priority = 5;
     e.candidate_json.push(opposition);
+    function addParty(id, label, priority, color, secondary) {
+        var slot = person(id,'',0,1,'',nativeSlot);
+        Object.assign(slot.fields,{last_name:label,party:label,priority:priority,color_hex:color,secondary_color_hex:secondary});
+        e.candidate_json.push(slot);
+    }
+    addParty(2203,'Reform Party',3,'#FF7210','#FFCBA6');
+    addParty(2204,'Justice Party',4,'#FFED00','#FFF8A6');
     e.candidate_json[0].fields.state = 'Gyeonggi';
     e.candidate_json[1].fields.party = 'Administration';
     e.candidate_json[1].fields.state = 'Seoul';
     e.running_mate_json = [record('running_mate', 2401, {candidate: config.playerId, running_mate: config.staffId})];
-    e.opponents_default_json = [{election: config.electionId, candidates: [config.playerId,2202]}];
-    e.opponents_weighted_json = [{election: config.electionId, candidates: [config.playerId,2202]}];
+    e.opponents_default_json = [{election: config.electionId, candidates: [config.playerId,2202,2203,2204]}];
+    e.opponents_weighted_json = [{election: config.electionId, candidates: [config.playerId,2202,2203,2204]}];
     e.difficulty_level_json = [record('difficulty_level', 1, {name: 'Canon', multiplier: 1})];
     e.global_parameter_json = [record('global_parameter', 1, {
         vote_variable: 1.125, max_swing: 0.12, start_point: 0.94,
